@@ -49,5 +49,8 @@ class Storage:
         self.index.append({"url": page.url, "title": page.title, "path": str(rel_path)})
 
     def save_index(self, domain: str):
+        if not self.index:
+            return
         index_path = self.root / domain / "index.json"
+        index_path.parent.mkdir(parents=True, exist_ok=True)
         index_path.write_text(json.dumps(self.index, indent=2), encoding="utf-8")

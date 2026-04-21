@@ -57,6 +57,12 @@ def main():
         print("\nInterrupted by user.")
         total = len(crawler.visited)
 
+    if total == 0:
+        print("\nNo pages scraped.")
+        if not args.no_robots:
+            print("The site's robots.txt may be blocking access. Try --no-robots to override.")
+        return
+
     storage.save_index(domain)
 
     print(f"\nDone. {total} pages scraped.")
